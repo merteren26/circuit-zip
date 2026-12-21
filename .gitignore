@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+save.json
+save.tmp
+.vscode/
+.idea/
+
+work/
+outputs/
+
+legacy_paths.json
+save.lock
