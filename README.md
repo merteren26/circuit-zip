@@ -109,7 +109,7 @@ The interface tests use a virtual display and temporary saves. Messages containi
 2. “First create valid solution paths that pass through every cell exactly once, then place numbered terminals along those paths.”
 3. “Also provide separate English and Turkish language options.”
 
-[Code walkthrough and recording outline in Turkish](ANLATIM.md) · [Course checklist in Turkish](PLAN.md)
+[Course checklist in Turkish](PLAN.md)
 
 ---
 
@@ -218,4 +218,4 @@ Kodlama, bölüm tasarımı, test, arayüz denetimi ve belgelendirme aşamaları
 2. “Öncelikle tüm karelerden tam olarak bir kez geçen geçerli çözüm yolları oluşturulmalı, ardından numaralı terminaller bu yollar üzerine yerleştirilmelidir.”
 3. “Aynı zamanda ingilizce ve türkçe olarak ayrı dil seçeneği olsun”
 
-[Satır satır kod açıklamaları ve kayıt planı](ANLATIM.md) · [Ders kontrol listesi](PLAN.md) · [English](#english)
+[Ders kontrol listesi](PLAN.md) · [English](#english)
