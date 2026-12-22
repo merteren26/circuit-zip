@@ -6,8 +6,8 @@ import pygame as pg
 from language import translate
 from board import GRID, center, cell_at
 from performance import clock_text
-from themes import IVORY_CELL, IVORY_RIM, IVORY_LINKED, IVORY_HOVER
-from themes import ARC, FLARE, DARK, IVORY, CAP, GLINT, MARK, WHITE, BLACK
+from themes import GOLD, BRONZE, CONTACT
+from themes import ARC, FLARE, DARK, CAP, GLINT, MARK, WHITE, BLACK
 
 WIDTH, HEIGHT = 1600, 900
 
@@ -37,7 +37,7 @@ def rounded(points, radius):
 
 class View:
     def __init__(self, light):
-        self.t = IVORY if light else DARK
+        self.t = DARK
         self.language = "tr"
         self.buttons = []
         self.resize((WIDTH, HEIGHT))
@@ -69,9 +69,15 @@ class View:
         radius = self.px(radius)
         width = max(1,self.px(width))
         if shadow:
-            pg.draw.rect(self.s, self.t.bg.lerp(BLACK,.13), rect.move(0,self.px(5)), border_radius=radius)
+            pg.draw.rect(self.s, self.t.deep.lerp(BLACK,.23), rect.move(0,self.px(4)), border_radius=radius)
         if fill:
             pg.draw.rect(self.s, fill, rect, border_radius=radius)
+        if shadow and fill:
+            # A narrow, satin top edge, inset just inside the perimeter.
+            inset = width if border else 0
+            inner = rect.inflate(-2*inset,-2*inset)
+            pg.draw.rect(self.s, fill.lerp(GLINT,.12), inner, border_radius=radius)
+            pg.draw.rect(self.s, fill, inner.move(0,max(1,self.px(2))).clip(inner), border_radius=radius)
         if border:
             pg.draw.rect(self.s, border, rect, width, border_radius=radius)
 
@@ -89,19 +95,21 @@ class View:
         t = self.t
         self.s.fill(t.bg)
         for r in range(940,0,-10):
-            self.dot(800,380,r,t.bg.lerp(t.glow,(1-r/950)*(.38 if t==IVORY else .2)))
+            self.dot(800,380,r,t.bg.lerp(t.glow,(1-r/950)*.23))
         rng = Random(88)
-        for i in range(23000):
+        for i in range(44000):
             x,y = rng.randrange(self.s.get_width()),rng.randrange(self.s.get_height())
             tint = WHITE if i%2 else BLACK
-            self.s.set_at((x,y), self.s.get_at((x,y)).lerp(tint,.035))
+            self.s.set_at((x,y), self.s.get_at((x,y)).lerp(tint,.026))
 
         def wire(points, alpha=.62):
-            color = t.bg.lerp(t.wire,alpha)
-            self.line(points,color)
+            color = t.bg.lerp(t.wire,alpha*.76)
+            self.line(points,t.deep,5)
+            self.line(points,color,3)
             x,y = points[-1]
-            self.dot(x,y,6,color)
-            self.dot(x,y,3,t.bg)
+            self.dot(x,y,7,t.deep)
+            self.dot(x,y,6,color.lerp(GOLD,.29))
+            self.dot(x,y,3,t.deep)
 
         for i in range(3):
             wire([(135+i*23,0),(135+i*23,58+i*10),(30+i*23,163+i*10),
@@ -129,6 +137,9 @@ class View:
         wire([(0,468),(34,434),(34,385)],.45)
         for x,y in [(1361,37),(304,754),(1515,441)]:
             self.box((x-31,y-11,62,22),t.resistor,4,shadow=True)
+            self.box((x-19,y-10,38,20),t.chip,2)
+            for dx in (-9,0,9):
+                self.box((x+dx-1,y-9,3,18),t.rim,1)
             for dx in (-31,19):
                 self.box((x+dx,y-11,12,22),CAP,3)
                 self.line([(x+dx+3,y-8),(x+dx+9,y-8)],GLINT,2)
@@ -136,6 +147,8 @@ class View:
             for d in (-72,49):
                 self.box((1434+k,612+d,8,23),t.cu,2)
                 self.box((1438+d,608+k,23,8),t.cu,2)
+                self.box((1436+k,612+d,3,22),GOLD,1)
+                self.box((1438+d,609+k,22,2),GOLD,1)
         self.box((1384,558,108,108),t.chip,9,t.rim,shadow=True)
         self.box((1392,566,92,92),None,5,t.chip.lerp(WHITE,.09))
         self.dot(1405,579,4,MARK)
@@ -143,11 +156,11 @@ class View:
         self.label("04",1438,632,13,MARK,True)
         for x in (40,1560):
             for y in (39,861):
-                for r,color in [(19,t.cu),(15,t.deep),(11,t.drill),(9,t.hole)]:
+                for r,color in [(23,t.deep),(21,BRONZE),(18,GOLD),(15,t.rim),(13,t.drill),(10,t.hole)]:
                     self.dot(x,y,r,color)
         face = font(self.px(78),True,False,True)
         first = face.render("Circuit",True,t.ink)
-        second = face.render("Zip",True,t.cu)
+        second = face.render("Zip",True,GOLD)
         x = (self.s.get_width()-first.get_width()-second.get_width()-self.px(16))//2
         self.s.blit(first,(x,self.px(66)-first.get_height()//2))
         self.s.blit(second,(x+first.get_width()+self.px(16),self.px(66)-second.get_height()//2))
@@ -161,12 +174,7 @@ class View:
         spark = None
         terminals = b.level["terminals"]
         side = round(step*.932)
-        light = t == IVORY
-        empty = IVORY_CELL if light else t.tile
-        linked = IVORY_LINKED if light else t.paper
-        edge = IVORY_RIM if light else t.edge
-        if light:
-            self.box(GRID.inflate(20,20), t.deep, round(step*.15)+12, edge, 2, True)
+        self.box(GRID.inflate(20,20),t.deep,round(step*.15)+12,t.rim,2,True)
         hovered = cell_at(self.mouse,n) if not b.solved else None
         if game.screen=="menu" and not path and hovered!=terminals[0]:
             hovered = None
@@ -177,20 +185,22 @@ class View:
                 used = cell in path
                 rect = pg.Rect(0,0,side,side)
                 rect.center = (x,y)
-                rim = t.active if used or hovered == cell else edge
-                fill = linked if used else empty
-                if light and hovered == cell and not used:
-                    fill = IVORY_HOVER
-                self.box(rect, fill, round(step*.15), rim, 3 if light else 2, not light)
+                rim = t.active if used else t.edge
+                fill = t.paper if used else t.tile
+                if hovered == cell:
+                    rim = GOLD
+                    fill = fill.lerp(t.active,.13)
+                self.box(rect,fill,round(step*.13),rim,2,True)
                 if not used and cell not in terminals:
-                    self.dot(x,y,max(3,step*.027),edge)
+                    self.dot(x,y,max(4,step*.037),t.edge.lerp(t.sub,.16))
+                    self.dot(x,y,max(2,step*.019),t.deep)
 
         points = [pg.Vector2(center(p,n)) for p in path]
         if len(points)>1:
             if game.motion and b.changed and not b.solved:
                 points[-1] = points[-2].lerp(points[-1],min(1,max(0,now-b.changed)/65))
             curve = rounded(points,step*.17)
-            for scale,color in [(.17,t.trace),(.12,t.cu),(.02,t.highlight)]:
+            for scale,color in [(.18,t.deep),(.15,t.trace),(.115,t.cu),(.029,t.highlight)]:
                 self.line(curve,color,max(2,round(step*scale)))
             if b.solved:
                 spark = self.activate(curve, now-game.finish, step, game.motion)
@@ -200,14 +210,17 @@ class View:
             used = cell in path
             if i==target and game.screen=="game":
                 wave = sin(now/310) if game.motion else 0
-                self.dot(x,y,step*.34+wave*2,t.tile.lerp(t.active,.36))
+                self.dot(x,y,step*.34+wave*2,t.tile.lerp(t.active,.76))
             if spark is not None and spark.distance_to((x,y)) < step*.41:
                 self.dot(x,y,step*.375,FLARE)
                 self.dot(x,y,step*.345,WHITE)
-            self.dot(x,y,step*.318,t.cu)
-            self.dot(x,y,step*.286,t.tile)
-            self.dot(x,y,step*.25,t.active if used else t.edge)
-            self.dot(x,y,step*.24,t.active if used else t.panel)
+            # Concentric plated contact, with a small highlight on the upper lip.
+            self.dot(x,y,step*.323,t.deep)
+            self.dot(x,y,step*.306,BRONZE)
+            self.dot(x,y-step*.012,step*.297,GOLD if used else t.cu)
+            self.dot(x,y,step*.277,CONTACT if used else t.deep)
+            self.dot(x,y,step*.251,t.cu if used else t.rim)
+            self.dot(x,y,step*.238,GOLD if used else t.panel)
             self.label(str(i+1),x,y+1,round(step*.27),t.on if used else t.ink)
         if path and path[-1] not in terminals:
             self.dot(*points[-1],step*.112,t.cu)
@@ -352,9 +365,14 @@ class View:
         hover = self.hit(key,rect)
         if hover and pg.mouse.get_pressed()[0]:
             rect.y += 3
-        self.box(rect,t.active.lerp(t.ink,.14) if hover else t.active,18,shadow=True)
-        self.label(text,rect.centerx-14,rect.centery,23,t.on)
-        self.icon(icon,rect.right-39,rect.centery,t.on,.68)
+        if key in ("cancel","newer","older"):
+            self.box(rect,t.paper if hover else t.panel,16,GOLD if hover else t.edge,2,True)
+            foreground = t.ink
+        else:
+            self.box(rect,GLINT if hover else GOLD,16,BRONZE,2,True)
+            foreground = t.on
+        self.label(text,rect.centerx-14,rect.centery,23,foreground)
+        self.icon(icon,rect.right-39,rect.centery,foreground,.68)
 
     def rail(self,game):
         t = self.t
@@ -377,18 +395,18 @@ class View:
             if selected or hover:
                 self.box((163,y-44,90,88),t.active if selected else t.paper,22)
             if hover:
-                self.box((96,y-56,224,36),t.tile,10,t.edge,1)
+                self.box((96,y-56,224,36),t.deep,10,t.edge,1)
                 self.label(tips[key],208,y-38,18,t.ink)
-            self.icon(key,208,y+int(hover and pg.mouse.get_pressed()[0])*3,t.on if selected else t.ink)
+            self.icon(key,208,y+int(hover and pg.mouse.get_pressed()[0])*3,t.on if selected else GOLD if hover else t.ink)
         if game.screen=="menu":
             for key,title,x in [("help","Nasıl oynanır?",530),("quit","Çıkış",1050)]:
                 hover = self.hit(key,(x-90,812,180,56))
-                self.box((x-84,819,168,44),t.panel if hover else t.bg,12)
+                self.box((x-84,819,168,44),t.paper if hover else t.panel,12,t.edge,1)
                 self.label(title,x,841,20,t.ink if hover else t.sub)
 
     def pager(self,game):
         t = self.t
-        self.label("SEVİYE",1370,164,18,t.sub,True)
+        self.label("SEVİYE",1370,164,18,GOLD,True)
         self.box((1238,190,264,76),t.panel,38,t.edge,shadow=True)
         for key,x,enabled in [("prev",1277,game.index>0),("next",1463,game.index<min(9,game.done))]:
             if enabled and self.hit(key,(x-39,190,78,76)):
@@ -411,7 +429,7 @@ class View:
             rect = pg.Rect(x,y,145,137)
             hover = not locked and self.hit(i,rect)
             rim = t.active if selected or hover else t.edge
-            self.box(rect,t.active if selected else t.paper if hover else t.tile,23,rim,2,True)
+            self.box(rect,GOLD if selected else t.paper if hover else t.panel if locked else t.tile,21,GOLD if selected else rim,2,True)
             color = t.on if selected else t.sub if locked else t.ink
             self.label(f"{i+1:02}",x+72,y+62,40,color)
             size = 4+i//2
@@ -430,16 +448,20 @@ class View:
         self.box((452,130,696,697),t.tile,34,t.edge,shadow=True)
         self.label("Ayarlar",514,186,41,left=True)
         self.line([(514,229),(1086,229)],t.edge,1)
-        self.label("GÖRÜNÜM",514,265,18,t.sub,True,True)
-        for key,x,q,title in [("light",514,IVORY,"Aydınlık"),("dark",810,DARK,"Karanlık")]:
-            rect = (x,296,276,128)
-            hover = self.hit(key,rect)
-            self.box(rect,q.bg,19,t.cu if t==q or hover else t.edge,3 if t==q else 2)
-            self.icon("sun" if q==IVORY else "moon",x+43,340,q.ink)
-            self.label(title,x+25,390,23,q.ink,left=True)
-            if t==q:
-                self.dot(x+240,329,14,q.active)
-                self.icon("check",x+240,329,q.on,.46)
+        # Fixed silkscreen motif in the old palette strip. No interactive targets.
+        self.box((514,273,572,150), t.deep, 18, t.edge, 1)
+        for sign in (-1,1):
+            for j in range(-2,3):
+                y = 348+j*17
+                x = 800+sign*(238-abs(j)*19)
+                self.line([(800+sign*53,y),(800+sign*118,y),
+                           (800+sign*138,y+9*j),(x,y+9*j)],t.rim,2)
+                self.dot(x,y+9*j,6,t.cu)
+                self.dot(x,y+9*j,3,t.deep)
+                self.box((800+sign*51-8,y-3,16,6),GOLD,1)
+        self.box((756,304,88,88),t.chip,10,BRONZE,2,True)
+        self.dot(769,317,3,GOLD)
+        self.label("CZ",800,348,30,GOLD,True)
         self.label("Dil / Language",514,485,23,left=True)
         for key,title,x in [("tr","Türkçe",774),("en","English",934)]:
             rect = (x,456,152,58)
@@ -505,7 +527,7 @@ class View:
                                      "Son numaraya yalnızca tüm kareler dolunca gir.",
                                      "Geri almak için bir önceki kareye dön.",
                                      "R ile yeniden başla. Logoya tıklayarak menüye dön."]):
-                self.label(text,800,307+49*i,24,bold=False)
+                self.label(text,800,307+49*i,23,t.sub)
             self.label("F11  ·  Tam ekran",800,602,20,t.sub)
             self.action("menu","Tamam",657,648,286,"check")
         else:

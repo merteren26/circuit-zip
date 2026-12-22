@@ -9,22 +9,18 @@ def palette(colors):
     return Palette(*(Color("#" + code) for code in colors.split()))
 
 
-DARK = palette("0D241C 17392C C58D54 78B99A E6EBDD 143326 365C49 9EB5A6 "
-               "091F17 214533 BE8B57 101E19 0D241C 0A2119 EAC294 745A40 "
-               "53614B 081810 07110D 24503C")
-IVORY = palette("F2E7D5 E4D5BF B87345 59664B 302E28 F8EFDF B9A98F 584E40 "
-                "D5C3A8 FFF6E6 A76A43 53594A FFF8E9 E9D8BF D79B70 8E7354 "
-                "8B856B B39B7D 9E876D FFF8EB")
+DARK = palette("071E19 10352B E6A565 98D9B0 FFF3D9 153D32 56816A BFD1BD "
+               "041812 235C48 99764F 0B1716 09281E 552F20 FFDB9D 634936 "
+               "75735D 173027 020D0A 195D43")
 
-# Higher contrast only on the light puzzle board, independent of the menus.
-IVORY_CELL = Color("#FFF9EC")
-IVORY_RIM = Color("#897861")
-IVORY_LINKED = Color("#D9E3C9")
-IVORY_HOVER = Color("#F5E0BA")
-
-CAP = Color("#C79A67")
-GLINT = Color("#E1BD8B")
-MARK = Color("#A5AC91")
+# Older callers still import this name. The renderer has a single palette.
+IVORY = DARK
+GOLD = Color("#EBC483")
+BRONZE = Color("#94623A")
+CONTACT = Color("#F7CD89")
+CAP = Color("#BD905B")
+GLINT = Color("#FFE1A3")
+MARK = Color("#BAAA86")
 BLACK, WHITE = Color("black"), Color("white")
 
 FLARE = Color("#FFAD39")
