@@ -7,6 +7,7 @@ os.environ["SDL_VIDEODRIVER"] = "dummy"
 os.environ["SDL_AUDIODRIVER"] = "dummy"
 import pygame as pg
 from performance import RESULT_MS, Performance, clock_text
+from themes import DARK, IVORY
 from board import GRID, center, cell_at
 from levels import SOLUTIONS
 from main import Game, viewport, logical, WIDTH, HEIGHT
@@ -86,8 +87,11 @@ with TemporaryDirectory() as tmp:
     button("tr")
     assert Game(save).language=="tr"
     button("light")
-    assert g.light and Game(save).board.path==g.board.path
-    assert Game(save).light
+    assert g.light and g.view.t == IVORY
+    g.save()
+    reopened = Game(save)
+    assert not reopened.light and reopened.view.t == DARK
+    assert reopened.board.path == g.board.path and g.view.t == IVORY
     button("motion")
     button("sound")
     saved = Game(save)
@@ -182,6 +186,7 @@ with TemporaryDirectory() as tmp:
     second.write_text(json.dumps(dict(index=1, done=3, path=SOLUTIONS[1][:6],
                                       light=True, best={"2":44000,"3":52000})))
     g = Game(save, legacy_paths=[first,second])
+    assert not g.light and g.view.t == DARK
     assert g.screen=="migrate" and g.done==3 and len(g.choices)==2
     assert {p.read_bytes() for p in (save.parent/"backups").glob("*.json")} == {
         first.read_bytes(), second.read_bytes()}

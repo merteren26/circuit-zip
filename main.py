@@ -34,7 +34,7 @@ class Game:
         self.done = 0
         self.index = 0
         self.language = "tr"
-        self.light = False
+        self.light = False  # Theme changes last only for the current session.
         self.sound = True
         self.motion = True
         self.sounds = {}
@@ -87,7 +87,6 @@ class Game:
             if board.solved:
                 board.reset()
             self.language = "en" if data.get("language") == "en" else "tr"
-            self.light = data["light"] is True
             self.sound = data.get("sound", True) is True
             self.motion = data.get("motion", True) is True
             self.done, self.index = done, index
@@ -113,7 +112,7 @@ class Game:
         if self.board.solved:
             index, path = min(9, index + 1), []
         run = {} if self.board.solved else self.stats.snapshot()
-        data = dict(run=run, best=self.best, done=self.done, index=index, light=self.light, path=path,
+        data = dict(run=run, best=self.best, done=self.done, index=index, light=False, path=path,
                     sound=self.sound, motion=self.motion, language=self.language)
         try:
             old_revision = self.revision
@@ -151,7 +150,7 @@ class Game:
             if key == "choose":
                 chosen = self.choices[self.choice]
                 self.choices = []
-                self.load(dict(chosen, done=self.done, best=self.best, light=self.light,
+                self.load(dict(chosen, done=self.done, best=self.best,
                                language=self.language, sound=self.sound, motion=self.motion))
                 self.show("menu")
                 self.save()
@@ -208,7 +207,6 @@ class Game:
         elif key in ("dark", "light"):
             self.light = key == "light"
             self.view = View(self.light)
-            self.save()
         elif key in ("settings", "levels", "menu", "help"):
             self.show(key)
 

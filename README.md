@@ -40,7 +40,7 @@ Select **Play** and click **1**. Move to a neighboring cell horizontally or vert
 | Return to the menu | Click the logo or press **Esc** during play. In Settings, **Esc** returns to the previous screen. |
 | Toggle fullscreen | Press **F11**. The game keeps its 16:9 layout and renders at the window’s pixel resolution. |
 
-Open **Settings** to switch between Light and Dark themes or toggle sound and animation independently. Enabling sound plays a test tone. If the audio device is unavailable, play can continue silently. Turn sound off and back on to retry.
+Every launch starts in **Dark** mode. You can switch to **Light** for the current session in **Settings**. Sound and animations have separate switches. Enabling sound plays a test tone. If the audio device is unavailable, play can continue silently. Turn sound off and back on to retry.
 
 ### Circuit Activation and Circuit Performance
 
@@ -149,7 +149,7 @@ Oyun ilk kurulumda Türkçe açılır. Dişli simgesine tıklayıp **Ayarlar →
 | Menüye dönmek | Oyun sırasında logoya tıklayın veya **Esc** tuşuna basın. Ayarlarda **Esc** önceki ekrana döner. |
 | Tam ekranı açıp kapatmak | **F11** tuşuna basın. Oyun 16:9 düzenini korur ve pencerenin piksel çözünürlüğünde çizilir. |
 
-**Ayarlar** ekranından aydınlık veya karanlık temayı seçebilir, sesi ve animasyonları ayrı ayrı açıp kapatabilirsiniz. Sesi açtığınızda bir deneme tonu çalar. Ses aygıtına erişilemiyorsa sessiz oynayabilirsiniz. Yeniden denemek için sesi kapatıp açın.
+Oyun her açılışta **Karanlık** temayla başlar. **Ayarlar** ekranından o oturum için **Aydınlık** temaya geçebilir, sesi ve animasyonları ayrı ayrı açıp kapatabilirsiniz. Sesi açtığınızda bir deneme tonu çalar. Ses aygıtına erişilemiyorsa sessiz oynayabilirsiniz. Yeniden denemek için sesi kapatıp açın.
 
 ### Devre aktivasyonu ve performans
 
