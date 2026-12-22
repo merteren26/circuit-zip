@@ -7,7 +7,7 @@ os.environ["SDL_VIDEODRIVER"] = "dummy"
 os.environ["SDL_AUDIODRIVER"] = "dummy"
 import pygame as pg
 from performance import RESULT_MS, Performance, clock_text
-from themes import DARK, IVORY
+from themes import DARK
 from board import GRID, center, cell_at
 from levels import SOLUTIONS
 from main import Game, viewport, logical, WIDTH, HEIGHT
@@ -86,12 +86,14 @@ with TemporaryDirectory() as tmp:
     assert Game(save).language=="en"
     button("tr")
     assert Game(save).language=="tr"
-    button("light")
-    assert g.light and g.view.t == IVORY
+    # The forest-green palette is fixed; settings must not expose theme switches.
+    render()
+    assert not {"light", "dark"}.intersection(key for _, key in g.view.buttons)
+    assert not g.light and g.view.t == DARK
     g.save()
     reopened = Game(save)
     assert not reopened.light and reopened.view.t == DARK
-    assert reopened.board.path == g.board.path and g.view.t == IVORY
+    assert reopened.board.path == g.board.path
     button("motion")
     button("sound")
     saved = Game(save)
@@ -138,8 +140,9 @@ with TemporaryDirectory() as tmp:
     button("prev")
     assert g.index==8
     button("settings")
-    button("dark")
-    assert not g.light
+    render()
+    assert not {"light", "dark"}.intersection(key for _, key in g.view.buttons)
+    assert not g.light and g.view.t == DARK
     button("menu")
     button("quit")
     # Controlled clock: exclude time spent in menus and out of focus.
