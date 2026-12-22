@@ -8,9 +8,7 @@ Draw one continuous copper trace from terminal **1** to the last number. Connect
 
 Circuit Zip is a Python and Pygame desktop puzzle game developed for the EE103 bonus project. The game includes **10 puzzles, each with exactly one solution**, with two levels per grid size from 4×4 to 8×8. The second puzzle of each pair gives you fewer numbered clues.
 
-| Dark Circuit · Level 1 | Ivory Circuit · Level 10 |
-|:---:|:---:|
-| [![A copper trace on the 4×4 board](Dark.png)](Dark.png) | [![A partially completed 8×8 board](Ivory.png)](Ivory.png) |
+The current game uses a single forest-green PCB palette with copper and gold details. [Earlier dark-theme preview](Dark.png).
 
 ### Run on Windows
 
@@ -40,7 +38,7 @@ Select **Play** and click **1**. Move to a neighboring cell horizontally or vert
 | Return to the menu | Click the logo or press **Esc** during play. In Settings, **Esc** returns to the previous screen. |
 | Toggle fullscreen | Press **F11**. The game keeps its 16:9 layout and renders at the window’s pixel resolution. |
 
-Every launch starts in **Dark** mode. You can switch to **Light** for the current session in **Settings**. Sound and animations have separate switches. Enabling sound plays a test tone. If the audio device is unavailable, play can continue silently. Turn sound off and back on to retry.
+The forest-green theme is fixed. In **Settings**, you can change the language and toggle sound and animations independently. Enabling sound plays a test tone. If the audio device is unavailable, play can continue silently. Turn sound off and back on to retry.
 
 ### Circuit Activation and Circuit Performance
 
@@ -83,7 +81,7 @@ Cells are `(row, column)` pairs. [levels.py](levels.py) defines each complete ro
 
 ### Verification
 
-All four checks passed on the final Windows build. Run them from the project folder using the environment created above. Keep assertions enabled by omitting `-O`.
+All four checks passed with Python 3.12 and Pygame 2.6.1 on a headless Linux environment for the single-palette build. Run them from the project folder using the environment created above. Keep assertions enabled by omitting `-O`.
 
 ```powershell
 .\.venv\Scripts\python.exe tests.py
@@ -96,7 +94,7 @@ All four checks passed on the final Windows build. Run them from the project fol
 |---|---|
 | [tests.py](tests.py) | 22 assertions for the three logic functions, including illegal moves and invalid solutions. |
 | [verify.py](verify.py) | Validates the stored routes and independently counts solutions from the clues. All 10 boards have exactly one solution. |
-| [test_ui.py](test_ui.py) | Simulated mouse input, settings, saves, level locks and progression through all 10 boards. |
+| [test_ui.py](test_ui.py) | Simulated mouse input, fixed-palette settings, saves, level locks and progression through all 10 boards. |
 | [test_audit.py](test_audit.py) | Nine regression groups covering concurrent saves, migration, timing, drag input, sound recovery and interface behavior. |
 
 The interface tests use a virtual display and temporary saves. Messages containing `simulated offline`, `mock offline` or `simulated denied` are expected during error tests.
@@ -119,7 +117,7 @@ The interface tests use a virtual display and temporary saves. Messages containi
 
 Circuit Zip, İzmir Yüksek Teknoloji Enstitüsü EE103 Introduction to Programming dersi bonus projesi için Python ve Pygame ile geliştirilen bir masaüstü bulmaca oyunudur. Projenin son sürümünde **her biri tek çözümlü 10 bölüm** bulunur. 4×4’ten 8×8’e kadar her tahta boyutunda iki bölüm vardır. Her çiftin ikinci bölümünde daha az numaralı ipucu verilir.
 
-[Karanlık tema · 1. bölüm](Dark.png) · [Aydınlık tema · 10. bölüm](Ivory.png)
+Güncel oyun, bakır ve altın ayrıntılarla tek bir orman yeşili PCB renk paleti kullanır. [Önceki koyu tasarımın önizlemesi](Dark.png).
 
 ### Windows kurulumu
 
@@ -149,7 +147,7 @@ Oyun ilk kurulumda Türkçe açılır. Dişli simgesine tıklayıp **Ayarlar →
 | Menüye dönmek | Oyun sırasında logoya tıklayın veya **Esc** tuşuna basın. Ayarlarda **Esc** önceki ekrana döner. |
 | Tam ekranı açıp kapatmak | **F11** tuşuna basın. Oyun 16:9 düzenini korur ve pencerenin piksel çözünürlüğünde çizilir. |
 
-Oyun her açılışta **Karanlık** temayla başlar. **Ayarlar** ekranından o oturum için **Aydınlık** temaya geçebilir, sesi ve animasyonları ayrı ayrı açıp kapatabilirsiniz. Sesi açtığınızda bir deneme tonu çalar. Ses aygıtına erişilemiyorsa sessiz oynayabilirsiniz. Yeniden denemek için sesi kapatıp açın.
+Orman yeşili tema sabittir. **Ayarlar** ekranından dili değiştirebilir, sesi ve animasyonları ayrı ayrı açıp kapatabilirsiniz. Sesi açtığınızda bir deneme tonu çalar. Ses aygıtına erişilemiyorsa sessiz oynayabilirsiniz. Yeniden denemek için sesi kapatıp açın.
 
 ### Devre aktivasyonu ve performans
 
@@ -192,7 +190,7 @@ Hücreler `(satır, sütun)` çiftleriyle gösterilir. [levels.py](levels.py) ö
 
 ### Doğrulama
 
-Son Windows sürümünde dört kontrol de geçti. Yukarıda kurduğunuz ortamı kullanarak proje klasöründe şu komutları çalıştırın. `assert` kontrollerinin etkin kalması için `-O` seçeneğini kullanmayın.
+Tek paletli sürümün dört kontrolü Python 3.12 ve Pygame 2.6.1 ile sanal ekran kullanan bir Linux ortamında geçti. Yukarıda kurduğunuz ortamı kullanarak proje klasöründe şu komutları çalıştırın. `assert` kontrollerinin etkin kalması için `-O` seçeneğini kullanmayın.
 
 ```powershell
 .\.venv\Scripts\python.exe tests.py
@@ -205,7 +203,7 @@ Son Windows sürümünde dört kontrol de geçti. Yukarıda kurduğunuz ortamı 
 |---|---|
 | [tests.py](tests.py) | Üç mantık fonksiyonu için geçersiz hamleler ve hatalı çözümler dahil 22 doğrulama. |
 | [verify.py](verify.py) | Kayıtlı yolları doğrular ve ipuçlarından hareketle çözümleri bağımsız olarak sayar. On bölümün her birinde tek çözüm vardır. |
-| [test_ui.py](test_ui.py) | Simüle edilen fare hareketleri, ayarlar, kayıtlar, bölüm kilitleri ve 10 bölümün geçişleri. |
+| [test_ui.py](test_ui.py) | Simüle edilen fare hareketleri, sabit paletli ayarlar, kayıtlar, bölüm kilitleri ve 10 bölümün geçişleri. |
 | [test_audit.py](test_audit.py) | Eşzamanlı kayıt, eski sürümden geçiş, süre, sürükleme, ses ve arayüz davranışlarını kapsayan dokuz test grubu. |
 
 Arayüz testleri sanal ekran ve geçici kayıtlar kullanır. Hata senaryolarında `simulated offline`, `mock offline` veya `simulated denied` içeren mesajların görünmesi beklenir.
