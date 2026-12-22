@@ -6,6 +6,7 @@ import pygame as pg
 from language import translate
 from board import GRID, center, cell_at
 from performance import clock_text
+from themes import IVORY_CELL, IVORY_RIM, IVORY_LINKED, IVORY_HOVER
 from themes import ARC, FLARE, DARK, IVORY, CAP, GLINT, MARK, WHITE, BLACK
 
 WIDTH, HEIGHT = 1600, 900
@@ -160,6 +161,12 @@ class View:
         spark = None
         terminals = b.level["terminals"]
         side = round(step*.932)
+        light = t == IVORY
+        empty = IVORY_CELL if light else t.tile
+        linked = IVORY_LINKED if light else t.paper
+        edge = IVORY_RIM if light else t.edge
+        if light:
+            self.box(GRID.inflate(20,20), t.deep, round(step*.15)+12, edge, 2, True)
         hovered = cell_at(self.mouse,n) if not b.solved else None
         if game.screen=="menu" and not path and hovered!=terminals[0]:
             hovered = None
@@ -170,10 +177,13 @@ class View:
                 used = cell in path
                 rect = pg.Rect(0,0,side,side)
                 rect.center = (x,y)
-                rim = t.active if used or hovered == cell else t.edge
-                self.box(rect,t.paper if used else t.tile,round(step*.15),rim,2,True)
+                rim = t.active if used or hovered == cell else edge
+                fill = linked if used else empty
+                if light and hovered == cell and not used:
+                    fill = IVORY_HOVER
+                self.box(rect, fill, round(step*.15), rim, 3 if light else 2, not light)
                 if not used and cell not in terminals:
-                    self.dot(x,y,max(3,step*.027),t.edge)
+                    self.dot(x,y,max(3,step*.027),edge)
 
         points = [pg.Vector2(center(p,n)) for p in path]
         if len(points)>1:

@@ -16,6 +16,12 @@ IVORY = palette("F2E7D5 E4D5BF B87345 59664B 302E28 F8EFDF B9A98F 584E40 "
                 "D5C3A8 FFF6E6 A76A43 53594A FFF8E9 E9D8BF D79B70 8E7354 "
                 "8B856B B39B7D 9E876D FFF8EB")
 
+# Higher contrast only on the light puzzle board, independent of the menus.
+IVORY_CELL = Color("#FFF9EC")
+IVORY_RIM = Color("#897861")
+IVORY_LINKED = Color("#D9E3C9")
+IVORY_HOVER = Color("#F5E0BA")
+
 CAP = Color("#C79A67")
 GLINT = Color("#E1BD8B")
 MARK = Color("#A5AC91")
